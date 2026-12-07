@@ -1,0 +1,2 @@
+ALTER TABLE public.devices ADD CONSTRAINT device_platform_enforcement_mode_check CHECK ((platform = 'android_dpc' AND enforcement_mode = 'offline_lease') OR (platform = 'apple_mdm' AND enforcement_mode = 'remote_lost_mode')) NOT VALID;
+ALTER TABLE public.devices VALIDATE CONSTRAINT device_platform_enforcement_mode_check;

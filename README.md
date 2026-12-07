@@ -1,29 +1,24 @@
-# Welcome to your Lovable project
+# KoraPay Device Financing
 
-This project was built with [Lovable](https://lovable.dev).
+KoraPay is an operations console for PAYGo loans, repayments, staff access, and managed-device enrollment, using Lovable Cloud for staff sign-in and records.
 
-## Build with Lovable
+## Current release boundary
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- Signed-out visitors see clearly labeled sample records; no existing customer or staff records were migrated.
+- New staff stay pending until an administrator grants access after email verification.
+- Android leases are enforced locally by the DPC on compatible, company-managed phones. Dashboard lock actions are test-only.
+- The included APK is debug-signed and for testing only; it does not resist every OEM reflash path.
+- iPhone MDM (Apple Business Manager, MDM provider, APNs) is not connected; iPhone locking needs connectivity.
+- M-Pesa settlement and SMS delivery are not connected.
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install
+bun run dev
+bunx vitest run src/lib/paygo/rules.test.ts
 ```
 
-## Built with
+## Android test agent
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+Source is in `android-device-agent/` (JDK 17, Android SDK 34): `./gradlew :app:assembleDebug`. Production needs the owner's signing key, an updated checksum, and real-handset tests.

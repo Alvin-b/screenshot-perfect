@@ -10,33 +10,182 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DevicesRouteImport } from './routes/devices'
+import { Route as GovernanceRouteImport } from './routes/governance'
+import { Route as KycRouteImport } from './routes/kyc'
+import { Route as LoansRouteImport } from './routes/loans'
+import { Route as PaymentsRouteImport } from './routes/payments'
+import { Route as SmsRouteImport } from './routes/sms'
+import { Route as ApiPublicHealthRouteImport } from './routes/api/public/health'
+import { Route as ApiPublicDpcEnrollRouteImport } from './routes/api/public/dpc/enroll'
+import { Route as ApiPublicDpcDeviceIdCommandsRouteImport } from './routes/api/public/dpc/$deviceId/commands'
+import { Route as ApiPublicDpcDeviceIdHeartbeatRouteImport } from './routes/api/public/dpc/$deviceId/heartbeat'
+import { Route as ApiPublicDpcDeviceIdCommandsCommandIdAckRouteImport } from './routes/api/public/dpc/$deviceId/commands/$commandId/ack'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DevicesRoute = DevicesRouteImport.update({
+  id: '/devices',
+  path: '/devices',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GovernanceRoute = GovernanceRouteImport.update({
+  id: '/governance',
+  path: '/governance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KycRoute = KycRouteImport.update({
+  id: '/kyc',
+  path: '/kyc',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoansRoute = LoansRouteImport.update({
+  id: '/loans',
+  path: '/loans',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PaymentsRoute = PaymentsRouteImport.update({
+  id: '/payments',
+  path: '/payments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SmsRoute = SmsRouteImport.update({
+  id: '/sms',
+  path: '/sms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicHealthRoute = ApiPublicHealthRouteImport.update({
+  id: '/api/public/health',
+  path: '/api/public/health',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicDpcEnrollRoute = ApiPublicDpcEnrollRouteImport.update({
+  id: '/api/public/dpc/enroll',
+  path: '/api/public/dpc/enroll',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicDpcDeviceIdCommandsRoute =
+  ApiPublicDpcDeviceIdCommandsRouteImport.update({
+    id: '/api/public/dpc/$deviceId/commands',
+    path: '/api/public/dpc/$deviceId/commands',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicDpcDeviceIdHeartbeatRoute =
+  ApiPublicDpcDeviceIdHeartbeatRouteImport.update({
+    id: '/api/public/dpc/$deviceId/heartbeat',
+    path: '/api/public/dpc/$deviceId/heartbeat',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicDpcDeviceIdCommandsCommandIdAckRoute =
+  ApiPublicDpcDeviceIdCommandsCommandIdAckRouteImport.update({
+    id: '/$commandId/ack',
+    path: '/$commandId/ack',
+    getParentRoute: () => ApiPublicDpcDeviceIdCommandsRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/devices': typeof DevicesRoute
+  '/governance': typeof GovernanceRoute
+  '/kyc': typeof KycRoute
+  '/loans': typeof LoansRoute
+  '/payments': typeof PaymentsRoute
+  '/sms': typeof SmsRoute
+  '/api/public/health': typeof ApiPublicHealthRoute
+  '/api/public/dpc/enroll': typeof ApiPublicDpcEnrollRoute
+  '/api/public/dpc/$deviceId/commands': typeof ApiPublicDpcDeviceIdCommandsRouteWithChildren
+  '/api/public/dpc/$deviceId/heartbeat': typeof ApiPublicDpcDeviceIdHeartbeatRoute
+  '/api/public/dpc/$deviceId/commands/$commandId/ack': typeof ApiPublicDpcDeviceIdCommandsCommandIdAckRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/devices': typeof DevicesRoute
+  '/governance': typeof GovernanceRoute
+  '/kyc': typeof KycRoute
+  '/loans': typeof LoansRoute
+  '/payments': typeof PaymentsRoute
+  '/sms': typeof SmsRoute
+  '/api/public/health': typeof ApiPublicHealthRoute
+  '/api/public/dpc/enroll': typeof ApiPublicDpcEnrollRoute
+  '/api/public/dpc/$deviceId/commands': typeof ApiPublicDpcDeviceIdCommandsRouteWithChildren
+  '/api/public/dpc/$deviceId/heartbeat': typeof ApiPublicDpcDeviceIdHeartbeatRoute
+  '/api/public/dpc/$deviceId/commands/$commandId/ack': typeof ApiPublicDpcDeviceIdCommandsCommandIdAckRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/devices': typeof DevicesRoute
+  '/governance': typeof GovernanceRoute
+  '/kyc': typeof KycRoute
+  '/loans': typeof LoansRoute
+  '/payments': typeof PaymentsRoute
+  '/sms': typeof SmsRoute
+  '/api/public/health': typeof ApiPublicHealthRoute
+  '/api/public/dpc/enroll': typeof ApiPublicDpcEnrollRoute
+  '/api/public/dpc/$deviceId/commands': typeof ApiPublicDpcDeviceIdCommandsRouteWithChildren
+  '/api/public/dpc/$deviceId/heartbeat': typeof ApiPublicDpcDeviceIdHeartbeatRoute
+  '/api/public/dpc/$deviceId/commands/$commandId/ack': typeof ApiPublicDpcDeviceIdCommandsCommandIdAckRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/devices'
+    | '/governance'
+    | '/kyc'
+    | '/loans'
+    | '/payments'
+    | '/sms'
+    | '/api/public/health'
+    | '/api/public/dpc/enroll'
+    | '/api/public/dpc/$deviceId/commands'
+    | '/api/public/dpc/$deviceId/heartbeat'
+    | '/api/public/dpc/$deviceId/commands/$commandId/ack'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/devices'
+    | '/governance'
+    | '/kyc'
+    | '/loans'
+    | '/payments'
+    | '/sms'
+    | '/api/public/health'
+    | '/api/public/dpc/enroll'
+    | '/api/public/dpc/$deviceId/commands'
+    | '/api/public/dpc/$deviceId/heartbeat'
+    | '/api/public/dpc/$deviceId/commands/$commandId/ack'
+  id:
+    | '__root__'
+    | '/'
+    | '/devices'
+    | '/governance'
+    | '/kyc'
+    | '/loans'
+    | '/payments'
+    | '/sms'
+    | '/api/public/health'
+    | '/api/public/dpc/enroll'
+    | '/api/public/dpc/$deviceId/commands'
+    | '/api/public/dpc/$deviceId/heartbeat'
+    | '/api/public/dpc/$deviceId/commands/$commandId/ack'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DevicesRoute: typeof DevicesRoute
+  GovernanceRoute: typeof GovernanceRoute
+  KycRoute: typeof KycRoute
+  LoansRoute: typeof LoansRoute
+  PaymentsRoute: typeof PaymentsRoute
+  SmsRoute: typeof SmsRoute
+  ApiPublicHealthRoute: typeof ApiPublicHealthRoute
+  ApiPublicDpcEnrollRoute: typeof ApiPublicDpcEnrollRoute
+  ApiPublicDpcDeviceIdCommandsRoute: typeof ApiPublicDpcDeviceIdCommandsRouteWithChildren
+  ApiPublicDpcDeviceIdHeartbeatRoute: typeof ApiPublicDpcDeviceIdHeartbeatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +197,114 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/devices': {
+      id: '/devices'
+      path: '/devices'
+      fullPath: '/devices'
+      preLoaderRoute: typeof DevicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/governance': {
+      id: '/governance'
+      path: '/governance'
+      fullPath: '/governance'
+      preLoaderRoute: typeof GovernanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kyc': {
+      id: '/kyc'
+      path: '/kyc'
+      fullPath: '/kyc'
+      preLoaderRoute: typeof KycRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/loans': {
+      id: '/loans'
+      path: '/loans'
+      fullPath: '/loans'
+      preLoaderRoute: typeof LoansRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/payments': {
+      id: '/payments'
+      path: '/payments'
+      fullPath: '/payments'
+      preLoaderRoute: typeof PaymentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sms': {
+      id: '/sms'
+      path: '/sms'
+      fullPath: '/sms'
+      preLoaderRoute: typeof SmsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/health': {
+      id: '/api/public/health'
+      path: '/api/public/health'
+      fullPath: '/api/public/health'
+      preLoaderRoute: typeof ApiPublicHealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/dpc/enroll': {
+      id: '/api/public/dpc/enroll'
+      path: '/api/public/dpc/enroll'
+      fullPath: '/api/public/dpc/enroll'
+      preLoaderRoute: typeof ApiPublicDpcEnrollRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/dpc/$deviceId/commands': {
+      id: '/api/public/dpc/$deviceId/commands'
+      path: '/api/public/dpc/$deviceId/commands'
+      fullPath: '/api/public/dpc/$deviceId/commands'
+      preLoaderRoute: typeof ApiPublicDpcDeviceIdCommandsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/dpc/$deviceId/heartbeat': {
+      id: '/api/public/dpc/$deviceId/heartbeat'
+      path: '/api/public/dpc/$deviceId/heartbeat'
+      fullPath: '/api/public/dpc/$deviceId/heartbeat'
+      preLoaderRoute: typeof ApiPublicDpcDeviceIdHeartbeatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/dpc/$deviceId/commands/$commandId/ack': {
+      id: '/api/public/dpc/$deviceId/commands/$commandId/ack'
+      path: '/$commandId/ack'
+      fullPath: '/api/public/dpc/$deviceId/commands/$commandId/ack'
+      preLoaderRoute: typeof ApiPublicDpcDeviceIdCommandsCommandIdAckRouteImport
+      parentRoute: typeof ApiPublicDpcDeviceIdCommandsRoute
+    }
   }
 }
 
+interface ApiPublicDpcDeviceIdCommandsRouteChildren {
+  ApiPublicDpcDeviceIdCommandsCommandIdAckRoute: typeof ApiPublicDpcDeviceIdCommandsCommandIdAckRoute
+}
+
+const ApiPublicDpcDeviceIdCommandsRouteChildren: ApiPublicDpcDeviceIdCommandsRouteChildren =
+  {
+    ApiPublicDpcDeviceIdCommandsCommandIdAckRoute:
+      ApiPublicDpcDeviceIdCommandsCommandIdAckRoute,
+  }
+
+const ApiPublicDpcDeviceIdCommandsRouteWithChildren =
+  ApiPublicDpcDeviceIdCommandsRoute._addFileChildren(
+    ApiPublicDpcDeviceIdCommandsRouteChildren,
+  )
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DevicesRoute: DevicesRoute,
+  GovernanceRoute: GovernanceRoute,
+  KycRoute: KycRoute,
+  LoansRoute: LoansRoute,
+  PaymentsRoute: PaymentsRoute,
+  SmsRoute: SmsRoute,
+  ApiPublicHealthRoute: ApiPublicHealthRoute,
+  ApiPublicDpcEnrollRoute: ApiPublicDpcEnrollRoute,
+  ApiPublicDpcDeviceIdCommandsRoute:
+    ApiPublicDpcDeviceIdCommandsRouteWithChildren,
+  ApiPublicDpcDeviceIdHeartbeatRoute: ApiPublicDpcDeviceIdHeartbeatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

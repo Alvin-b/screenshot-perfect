@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## KoraPay architecture
+
+- Keep the console in TanStack routes plus authenticated server functions, device callbacks under `/api/public/dpc` with device-credential checks, and Android sources in `android-device-agent/`, so browser data, device requests, and local lease enforcement stay on separate trust boundaries.

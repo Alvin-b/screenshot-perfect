@@ -1,0 +1,110 @@
+{
+  "source": "offline-lock-manager-main.zip",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "KoraPay TanStack operations dashboard, Android DPC service, and Kotlin agent",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "Desktop/mobile screens, demo labeling, asset delivery, test-only controls, and route behavior were checked; real signed-in access still awaits first-admin verification."
+    },
+    {
+      "capability": "schema",
+      "source": "Drizzle SQL migrations for PAYGo loans, devices, payments, staff roles, and DPC commands",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "The 14-table model, Android/iPhone mode constraint, staff access rules, and service-only device routines passed the Cloud database linter."
+    },
+    {
+      "capability": "records",
+      "source": "No customer, application, loan, device, payment, or other record export was attached",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "After the preview, request sanitized CSV or JSON table exports; do not seed production customer records."
+    },
+    {
+      "capability": "auth identities",
+      "source": "Staff identities are not included in the archive",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Request original user IDs, verified email addresses, profiles, roles, and memberships after the preview; first administrator email is awaiting the user."
+    },
+    {
+      "capability": "authorization",
+      "source": "Role-gated staff workspace and private financing records",
+      "outcome": "replace",
+      "status": "in_progress",
+      "next_action": "Verified sign-in, server-checked roles, private record access, and staff management are implemented; test an active administrator after the user confirms the first-admin email."
+    },
+    {
+      "capability": "uploaded file bytes",
+      "source": "Debug-signed Android APK and an existing handset image pointer",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "The handset image and supplied debug APK are stored through project assets and both download successfully; the APK remains test-only."
+    },
+    {
+      "capability": "external providers",
+      "source": "M-Pesa is shown but not connected; reminders are drafts and no SMS provider is configured",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Keep financial settlement and SMS delivery disabled until provider setup, secure credentials, and verification are complete."
+    },
+    {
+      "capability": "AI risk assessment",
+      "source": "No AI endpoint or model callsite was found in the archive; KYC is manual review",
+      "outcome": "not present",
+      "status": "verified",
+      "next_action": "Keep applications in manual review; no AI provider or model call is configured."
+    },
+    {
+      "capability": "Apple device management",
+      "source": "The notes describe ABM/MDM, but the code archive contains no Apple MDM integration",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Represent iPhone management as unavailable until Apple Business Manager, an MDM provider, and APNs credentials are configured; never promise offline iPhone locks."
+    },
+    {
+      "capability": "public endpoints",
+      "source": "Android DPC enrollment, heartbeat, command polling, and acknowledgement routes",
+      "outcome": "migrate",
+      "status": "in_progress",
+      "next_action": "The original paths are preserved, the health check succeeds, and unauthenticated command polling is rejected; finish real-device enrollment and heartbeat tests on a dedicated handset."
+    },
+    {
+      "capability": "callbacks and webhooks",
+      "source": "No live payment callback or Apple MDM callback implementation was found in the archive",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Do not enable settlement or change external callers; confirm old callback URLs before any cutover."
+    },
+    {
+      "capability": "schedules",
+      "source": "Android offline lease watchdog; no server cron schedule was identified",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Keep offline lease enforcement on the enrolled handset and retain manual review for server-side policy actions."
+    },
+    {
+      "capability": "secrets",
+      "source": "Archive .env excluded from inspection; DPC signing and APK checksum values are not configured here",
+      "outcome": "configure",
+      "status": "verified",
+      "next_action": "A fresh DPC signing secret and the supplied test APK checksum are stored in the encrypted secret store; no archive secret values were copied."
+    },
+    {
+      "capability": "cutover",
+      "source": "Prior deployment URLs and active device callers are unknown",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Confirm existing production URLs and active devices before changing callers."
+    },
+    {
+      "capability": "APK release and device verification",
+      "source": "Debug-signed APK; no production signing key or dedicated physical handset was supplied",
+      "outcome": "verify",
+      "status": "pending",
+      "next_action": "Keep the APK labeled test-only; production release requires owner-controlled signing and physical-device enrollment, expiry, recovery, emergency-call, and payment-access tests."
+    }
+  ]
+}

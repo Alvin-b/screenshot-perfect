@@ -1,0 +1,34 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796612260938,
+      "tag": "0000_create_paygo_workspace",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796612383313,
+      "tag": "0001_tighten_paygo_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796612440523,
+      "tag": "0002_enforce_platform_lock_modes",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796612628920,
+      "tag": "0003_secure_staff_role_updates",
+      "breakpoints": true
+    }
+  ]
+}
