@@ -14,9 +14,6 @@ import java.security.MessageDigest
  */
 object TamperDetector {
 
-    // Replace with your production release keystore SHA-256 fingerprint before building APK
-    private const val EXPECTED_RELEASE_CERT_SHA256 = "REPLACE_WITH_PRODUCTION_SIGNING_CERT_SHA256"
-
     data class TamperReport(
         val compromised: Boolean,
         val reasons: List<String>
@@ -83,9 +80,11 @@ object TamperDetector {
 
     @Suppress("DEPRECATION")
     private fun verifyApkSignature(context: Context): Boolean {
-        if (EXPECTED_RELEASE_CERT_SHA256.startsWith("REPLACE_")) {
-            return true // Skip until production signing cert hash is configured at build time
+        if (BuildConfig.DEBUG) {
+            return true
         }
+        val expectedCertificate = BuildConfig.EXPECTED_RELEASE_CERT_SHA256
+        if (expectedCertificate.isBlank()) return false
         return try {
             val pm = context.packageManager
             val signatures = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
@@ -98,7 +97,7 @@ object TamperDetector {
             val certBytes = signatures?.firstOrNull()?.toByteArray() ?: return false
             val sha = MessageDigest.getInstance("SHA-256").digest(certBytes)
             val hex = sha.joinToString("") { "%02X".format(it) }
-            hex.equals(EXPECTED_RELEASE_CERT_SHA256.replace(":", ""), ignoreCase = true)
+            hex.equals(expectedCertificate.replace(":", ""), ignoreCase = true)
         } catch (_: Exception) {
             false
         }

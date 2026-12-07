@@ -1,0 +1,15 @@
+{
+  "configurationName": "KoraPay Device Guard Production",
+  "companyName": "KoraPay",
+  "dpcPackageName": "com.korapay.paygo.dpc",
+  "dpcComponentName": "com.korapay.paygo.dpc/.PaygoDeviceAdminReceiver",
+  "dpcExtras": {
+    "apiBaseUrl": "https://YOUR-PRODUCTION-APP.example.com",
+    "deviceId": "DEVICE_RECORD_ID",
+    "enrollmentToken": "ONE_TIME_ENROLLMENT_TOKEN"
+  },
+  "locale": "en-US",
+  "wifiSsid": "YOUR_PROVISIONING_WIFI",
+  "wifiSecurityType": "WPA2",
+  "wifiPassword": "ENTER_IN_ZERO_TOUCH_CONSOLE_ONLY"
+}

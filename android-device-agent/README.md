@@ -25,6 +25,32 @@ Use JDK 17 and Android SDK platform/build tools 34, then run:
 
 The resulting APK is `app/build/outputs/apk/debug/app-debug.apk`. Copy the exact APK to the dashboard's download path and update the server-side `DPC_APK_CHECKSUM` value to its URL-safe Base64 SHA-256 digest (without `=` padding). The download URL follows the active app address automatically.
 
+## Production release build
+
+Production builds must be signed outside Git with the official KoraPay keystore. The release build refuses to run unless all signing values and the expected certificate SHA-256 fingerprint are supplied through a secure CI secret store or local environment:
+
+```text
+PAYGO_RELEASE_STORE_FILE=/secure/path/korapay-production.jks
+PAYGO_RELEASE_STORE_PASSWORD=provided-by-secret-store
+PAYGO_RELEASE_KEY_ALIAS=provided-by-secret-store
+PAYGO_RELEASE_KEY_PASSWORD=provided-by-secret-store
+PAYGO_PRODUCTION_CERT_SHA256=AA:BB:...:FF
+```
+
+Run the reproducible helper from this directory:
+
+```text
+./scripts/build-production-release.sh
+```
+
+It builds `app/build/outputs/apk/release/app-release.apk`, prints the URL-safe Base64 SHA-256 checksum required by the enrollment QR, and prints the APK signing certificate when `apksigner` is installed. Do not commit the keystore, passwords, release APK, or generated local properties. The release agent now fails closed if its runtime certificate pin is absent or does not match the installed APK.
+
+## Android Zero-Touch
+
+Zero-Touch is an account and reseller operation, not an APK-only feature. Import the production DPC package into the Google Zero-Touch customer account, create a configuration using `zerotouch-configuration.example.json`, assign that configuration to the target IMEIs, and verify that the reseller has completed the device transfer. Use unique, short-lived enrollment tokens per device; do not place a reusable backend secret in the Zero-Touch extras.
+
+The production gate is not complete until a factory-reset handset automatically installs the signed APK, becomes Device Owner, sends its first heartbeat, and survives reboot and offline lease-expiry tests. Test every target OEM/model before customer deployment.
+
 ## Safety and release limits
 
 - Dashboard lock and unlock actions remain test-only; the dashboard never sends a live restriction.
