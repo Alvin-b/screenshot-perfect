@@ -29,6 +29,13 @@
       "when": 1796612628920,
       "tag": "0003_secure_staff_role_updates",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796613164838,
+      "tag": "0004_bootstrap_first_paygo_admin",
+      "breakpoints": true
     }
   ]
 }

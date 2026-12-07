@@ -1,6 +1,6 @@
 - [x] Port the KoraPay operations dashboard, Android test agent, and credential-checked DPC endpoints.
 - [x] Enable Lovable Cloud and recreate the source schema with server-checked staff roles.
-- [ ] Set the first administrator after the user confirms the sign-in email.
+- [ ] Activate the first administrator after alvinaojiambo@gmail.com creates and verifies the account, then verify signed-in access.
 - [ ] Import existing users and business records after sanitized CSV/JSON exports arrive.
 - [ ] Keep live payments, SMS delivery, and device restrictions disabled until provider and safety checks pass.
 - [ ] Add Apple MDM only after ABM, an MDM provider, and APNs setup are available; iPhone offline locking is not supported.

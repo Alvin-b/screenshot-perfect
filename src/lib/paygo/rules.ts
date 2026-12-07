@@ -109,6 +109,14 @@ export function canManageStaff(actorRole: string, actorId: string, targetId: str
   return actorRole === "super_admin" && actorId !== targetId;
 }
 
+export function matchesVerifiedFirstAdmin(email: unknown, emailVerified: unknown): boolean {
+  return (
+    emailVerified === true &&
+    typeof email === "string" &&
+    email.trim().toLowerCase() === "alvinaojiambo@gmail.com"
+  );
+}
+
 export function lockDecision(
   loan: Loan,
   evidence: SafetyEvidence,

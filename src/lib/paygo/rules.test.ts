@@ -5,6 +5,7 @@ import {
   canManageStaff,
   lockDecision,
   loanPosition,
+  matchesVerifiedFirstAdmin,
   offlineTokenPayload,
   paymentCanSettle,
   phoneSchema,
@@ -120,6 +121,12 @@ describe("device platform enforcement", () => {
 });
 
 describe("staff access safeguards", () => {
+  it("recognizes alvinaojiambo@gmail.com as the first administrator only after email verification", () => {
+    expect(matchesVerifiedFirstAdmin("alvinaojiambo@gmail.com", true)).toBe(true);
+    expect(matchesVerifiedFirstAdmin("alvinaojiambo@gmail.com", false)).toBe(false);
+    expect(matchesVerifiedFirstAdmin("another@example.com", true)).toBe(false);
+  });
+
   it("allows an active administrator to manage another staff account", () => {
     expect(canManageStaff("super_admin", "admin-1", "staff-2")).toBe(true);
   });

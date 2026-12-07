@@ -787,6 +787,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      bootstrap_paygo_first_admin: {
+        Args: { _target_uid: string }
+        Returns: boolean
+      }
       claim_dpc_enrollment: {
         Args: {
           _android_version: string

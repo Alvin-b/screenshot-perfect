@@ -27,14 +27,14 @@
       "source": "Staff identities are not included in the archive",
       "outcome": "migrate",
       "status": "pending",
-      "next_action": "Request original user IDs, verified email addresses, profiles, roles, and memberships after the preview; first administrator email is awaiting the user."
+      "next_action": "The first-admin email is confirmed as alvinaojiambo@gmail.com and one-time verified activation is ready; this account must still be created and email-verified. Request original user IDs, profiles, roles, and memberships for the remaining staff after the preview."
     },
     {
       "capability": "authorization",
       "source": "Role-gated staff workspace and private financing records",
       "outcome": "replace",
       "status": "in_progress",
-      "next_action": "Verified sign-in, server-checked roles, private record access, and staff management are implemented; test an active administrator after the user confirms the first-admin email."
+      "next_action": "Verified sign-in, server-checked roles, private record access, staff management, and one-time first-admin activation are implemented; test active administrator access after alvinaojiambo@gmail.com creates and verifies the account."
     },
     {
       "capability": "uploaded file bytes",

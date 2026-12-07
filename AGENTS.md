@@ -32,3 +32,4 @@ use the editor.
 ## KoraPay architecture
 
 - Keep the console in TanStack routes plus authenticated server functions, device callbacks under `/api/public/dpc` with device-credential checks, and Android sources in `android-device-agent/`, so browser data, device requests, and local lease enforcement stay on separate trust boundaries.
+- Bootstrap the first KoraPay administrator only through a server-verified, email-confirmed, one-time path when no super-admin has previously been assigned, so no other account can claim initial access.

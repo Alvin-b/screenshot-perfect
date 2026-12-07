@@ -5,7 +5,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { Database, Tables } from "@/integrations/supabase/types";
-import { canManageStaff, lockDecision, loanPosition, money, phoneSchema } from "./rules";
+import { canManageStaff, lockDecision, loanPosition, matchesVerifiedFirstAdmin, money, phoneSchema } from "./rules";
 import type { SafetyEvidence } from "./rules";
 import testApk from "@/assets/korapay-device-guard-test.apk.asset.json";
 
@@ -75,7 +75,7 @@ type PortfolioData = {
 export const loadPortfolio = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }): Promise<PortfolioData> => {
-    const roleResult = await context.supabase
+    let roleResult = await context.supabase
       .from("user_roles")
       .select("role, status")
       .eq("user_id", context.userId)
@@ -83,6 +83,29 @@ export const loadPortfolio = createServerFn({ method: "POST" })
 
     if (roleResult.error !== null) {
       throw new Error("Workspace access could not be checked.");
+    }
+
+    if (
+      roleResult.data?.status === "pending" &&
+      matchesVerifiedFirstAdmin(context.claims["email"], context.claims["email_verified"])
+    ) {
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const bootstrap = await supabaseAdmin.rpc("bootstrap_paygo_first_admin", {
+        _target_uid: context.userId,
+      });
+      if (bootstrap.error !== null) {
+        throw new Error("Initial administrator access could not be activated.");
+      }
+      if (bootstrap.data) {
+        roleResult = await context.supabase
+          .from("user_roles")
+          .select("role, status")
+          .eq("user_id", context.userId)
+          .maybeSingle();
+        if (roleResult.error !== null) {
+          throw new Error("Workspace access could not be checked.");
+        }
+      }
     }
 
     if (roleResult.data === null || roleResult.data.status !== "active") {
