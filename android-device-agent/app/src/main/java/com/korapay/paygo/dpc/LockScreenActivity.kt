@@ -8,6 +8,7 @@ import android.content.IntentFilter
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.telephony.SmsManager
 import android.view.Gravity
 import android.widget.Button
 import android.widget.EditText
@@ -126,6 +127,50 @@ class LockScreenActivity : Activity() {
             }
         }
 
+        val smsPayBtn = Button(this).apply {
+            text = "Request payment instructions by SMS"
+            setOnClickListener {
+                val remaining = leaseStore.getPaymentSmsCooldownRemainingSec()
+                if (remaining > 0L) {
+                    Toast.makeText(
+                        this@LockScreenActivity,
+                        "Please wait ${remaining}s before requesting another SMS.",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    return@setOnClickListener
+                }
+                if (!leaseStore.startPaymentSmsCooldown()) return@setOnClickListener
+
+                try {
+                    val smsManager = SmsManager.getDefault()
+                    smsManager.sendTextMessage(
+                        PAYMENT_SHORTCODE,
+                        null,
+                        "PAY ${lease?.deviceId ?: "KORAPAY"}",
+                        null,
+                        null
+                    )
+                    Toast.makeText(
+                        this@LockScreenActivity,
+                        "Payment instructions requested by SMS.",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                } catch (_: SecurityException) {
+                    Toast.makeText(
+                        this@LockScreenActivity,
+                        "SMS permission is unavailable. Use Mobile Money USSD instead.",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                } catch (_: Exception) {
+                    Toast.makeText(
+                        this@LockScreenActivity,
+                        "SMS is unavailable. Use Mobile Money USSD instead.",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            }
+        }
+
         val emergencyBtn = Button(this).apply {
             text = "Emergency Call (112)"
             setOnClickListener {
@@ -138,6 +183,7 @@ class LockScreenActivity : Activity() {
         root.addView(tokenInput)
         root.addView(unlockBtn)
         root.addView(ussdBtn)
+        root.addView(smsPayBtn)
         root.addView(emergencyBtn)
         setContentView(root)
     }
@@ -163,5 +209,10 @@ class LockScreenActivity : Activity() {
         } catch (_: IllegalArgumentException) {
         }
         super.onStop()
+    }
+
+    companion object {
+        // Replace with KoraPay's provisioned toll-free shortcode per market.
+        private const val PAYMENT_SHORTCODE = "123456"
     }
 }

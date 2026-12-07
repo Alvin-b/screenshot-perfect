@@ -52,12 +52,31 @@ export async function sha256Hex(value: string): Promise<string> {
   return toHex(new Uint8Array(digest));
 }
 
+export async function verifyHmacSha256Hex(
+  value: string,
+  signatureHex: string,
+  secret: string,
+): Promise<boolean> {
+  if (secret.length < 32 || !/^[a-f0-9]{64}$/iu.test(signatureHex)) return false;
+  const key = await crypto.subtle.importKey(
+    "raw",
+    encoder.encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"],
+  );
+  const digest = await crypto.subtle.sign("HMAC", key, encoder.encode(value));
+  return constantTimeHexEqual(toHex(new Uint8Array(digest)), signatureHex.toLowerCase());
+}
+
 export function deriveOfflineKeyHex(deviceId: string): Promise<string> {
   return signWithGatewaySecret(`korapay-device-prov:${deviceId}`);
 }
 
 export async function signDpcCommand(command: DpcCommandToSign): Promise<string> {
-  const commandKeyHex = await signWithGatewaySecret(`korapay-dpc-command-key:v1:${command.deviceId}`);
+  const commandKeyHex = await signWithGatewaySecret(
+    `korapay-dpc-command-key:v1:${command.deviceId}`,
+  );
   const commandKey = await crypto.subtle.importKey(
     "raw",
     toArrayBuffer(fromHex(commandKeyHex)),
@@ -99,9 +118,14 @@ export async function createOfflineUnlockPin(
   );
   const nextLeaseSeq = currentLeaseSeq + 1;
   const payload = offlineTokenPayload(deviceId, "", nextLeaseSeq, extensionDays);
-  const digest = new Uint8Array(await crypto.subtle.sign("HMAC", offlineKey, encoder.encode(payload)));
-  const firstWord = new DataView(digest.buffer, digest.byteOffset, digest.byteLength).getInt32(0, false);
-  const positiveWord = ((firstWord % (2 ** 31)) + 2 ** 31) % (2 ** 31);
+  const digest = new Uint8Array(
+    await crypto.subtle.sign("HMAC", offlineKey, encoder.encode(payload)),
+  );
+  const firstWord = new DataView(digest.buffer, digest.byteOffset, digest.byteLength).getInt32(
+    0,
+    false,
+  );
+  const positiveWord = ((firstWord % 2 ** 31) + 2 ** 31) % 2 ** 31;
   const tag = String(positiveWord % 100_000_000).padStart(8, "0");
   const dayPrefix = String(extensionDays).padStart(2, "0");
 
@@ -133,11 +157,14 @@ export async function claimDpcEnrollment(input: {
   model: string;
   androidVersion: string;
   appVersion: string;
+  serialNumber: string;
+  imei: string;
 }): Promise<{
   deviceId: string;
   apiToken: string;
   commandKeyHex: string;
   offlineKeyHex: string;
+  imei: string;
   paidUntilMs: number;
   leaseSeq: number;
   graceHours: number;
@@ -148,12 +175,18 @@ export async function claimDpcEnrollment(input: {
 
   const apiToken = createOpaqueToken();
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const { data, error } = await supabaseAdmin.rpc("claim_dpc_enrollment", {
+  const rpc = supabaseAdmin.rpc as unknown as (
+    name: string,
+    args: Record<string, string>,
+  ) => Promise<{ data: Array<Record<string, number | string>> | null; error: unknown }>;
+  const { data, error } = await rpc("claim_dpc_enrollment_v2", {
     _token_hash: await sha256Hex(input.enrollmentToken),
     _api_token_hash: await sha256Hex(apiToken),
     _model: input.model.slice(0, 100),
     _android_version: input.androidVersion.slice(0, 40),
     _app_version: input.appVersion.slice(0, 40),
+    _serial_number: input.serialNumber.trim().slice(0, 128),
+    _imei: input.imei.trim(),
   });
   if (error !== null) {
     throw new Error("Enrollment code is invalid, expired, or already used.");
@@ -163,17 +196,28 @@ export async function claimDpcEnrollment(input: {
   if (enrollment === undefined) {
     throw new Error("Enrollment could not be completed.");
   }
+  const deviceId = enrollment["out_device_id"];
+  const paidUntilMs = enrollment["out_paid_until_ms"];
+  const leaseSeq = enrollment["out_lease_seq"];
+  const graceHours = enrollment["out_grace_hours"];
+  if (
+    typeof deviceId !== "string" ||
+    typeof paidUntilMs !== "number" ||
+    typeof leaseSeq !== "number" ||
+    typeof graceHours !== "number"
+  ) {
+    throw new Error("Enrollment response was malformed.");
+  }
 
   return {
-    deviceId: enrollment.out_device_id,
+    deviceId,
     apiToken,
-    commandKeyHex: await signWithGatewaySecret(
-      `korapay-dpc-command-key:v1:${enrollment.out_device_id}`,
-    ),
-    offlineKeyHex: await deriveOfflineKeyHex(enrollment.out_device_id),
-    paidUntilMs: enrollment.out_paid_until_ms,
-    leaseSeq: enrollment.out_lease_seq,
-    graceHours: enrollment.out_grace_hours,
+    commandKeyHex: await signWithGatewaySecret(`korapay-dpc-command-key:v1:${deviceId}`),
+    offlineKeyHex: await deriveOfflineKeyHex(deviceId),
+    imei: input.imei,
+    paidUntilMs,
+    leaseSeq,
+    graceHours,
   };
 }
 

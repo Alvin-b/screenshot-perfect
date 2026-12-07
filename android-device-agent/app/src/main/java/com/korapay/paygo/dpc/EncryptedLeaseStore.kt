@@ -251,6 +251,22 @@ class EncryptedLeaseStore(context: Context) {
         return if (until > nowElapsed) (until - nowElapsed) / 1000L else 0L
     }
 
+    /** Returns the remaining payment-SMS cooldown without trusting wall-clock time. */
+    fun getPaymentSmsCooldownRemainingSec(): Long {
+        val until = prefs.getLong("payment_sms_cooldown_until_elapsed_ms", 0L)
+        val nowElapsed = SystemClock.elapsedRealtime()
+        return if (until > nowElapsed) (until - nowElapsed + 999L) / 1000L else 0L
+    }
+
+    /** Starts the cooldown for the lock-screen payment action. */
+    fun startPaymentSmsCooldown(durationMs: Long = PAYMENT_SMS_COOLDOWN_MS): Boolean {
+        if (getPaymentSmsCooldownRemainingSec() > 0L) return false
+        prefs.edit()
+            .putLong("payment_sms_cooldown_until_elapsed_ms", SystemClock.elapsedRealtime() + durationMs)
+            .apply()
+        return true
+    }
+
     fun recordFailedPinAttempt(): Long {
         val attempts = prefs.getInt("failedPinAttempts", 0) + 1
         val editor = prefs.edit().putInt("failedPinAttempts", attempts)
@@ -320,5 +336,6 @@ class EncryptedLeaseStore(context: Context) {
 
     companion object {
         private const val KEYSTORE_ALIAS = "korapay_dpc_master_aes256"
+        private const val PAYMENT_SMS_COOLDOWN_MS = 60_000L
     }
 }

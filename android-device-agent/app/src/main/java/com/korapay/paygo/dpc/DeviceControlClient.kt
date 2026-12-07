@@ -84,6 +84,8 @@ class DeviceControlClient(private val context: Context) {
             .put("model", listOf(Build.MANUFACTURER, Build.MODEL).joinToString(" ").take(100))
             .put("androidVersion", Build.VERSION.RELEASE.orEmpty())
             .put("appVersion", appVersion())
+            .put("serialNumber", DeviceIdentity.serialNumber(context))
+            .put("imei", DeviceIdentity.imei(context))
         val response = rawRequest("POST", "$apiBaseUrl/api/public/dpc/enroll", body, null, null)
         val deviceId = response.optString("deviceId")
         if (deviceId != expectedDeviceId) throw IllegalStateException("Enrollment token is bound to another device.")
@@ -98,7 +100,7 @@ class DeviceControlClient(private val context: Context) {
         if (initialLeaseStore.loadLease() == null) {
             initialLeaseStore.saveInitialProvisioning(
                 deviceId = deviceId,
-                imei = response.optString("imei"),
+                imei = response.getString("imei"),
                 provisioningKeyHex = response.getString("offlineKeyHex"),
                 paidUntilMs = response.optLong("paidUntilMs", System.currentTimeMillis() + 7L * 86_400_000L),
                 graceHours = response.optInt("graceHours", 72),

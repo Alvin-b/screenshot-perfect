@@ -5,6 +5,7 @@ import android.app.admin.DevicePolicyManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.Manifest
 import android.os.Build
 import android.os.PersistableBundle
 import android.os.UserManager
@@ -52,6 +53,7 @@ class PaygoDeviceAdminReceiver : DeviceAdminReceiver() {
             dpm.addUserRestriction(admin, UserManager.DISALLOW_FACTORY_RESET)
             dpm.addUserRestriction(admin, UserManager.DISALLOW_SAFE_BOOT)
             dpm.addUserRestriction(admin, UserManager.DISALLOW_DEBUGGING_FEATURES)
+            dpm.addUserRestriction(admin, UserManager.DISALLOW_OEM_UNLOCK)
             dpm.addUserRestriction(admin, UserManager.DISALLOW_CONFIG_DATE_TIME)
             dpm.addUserRestriction(admin, UserManager.DISALLOW_INSTALL_UNKNOWN_SOURCES)
             dpm.addUserRestriction(admin, UserManager.DISALLOW_USB_FILE_TRANSFER)
@@ -59,9 +61,31 @@ class PaygoDeviceAdminReceiver : DeviceAdminReceiver() {
             dpm.addUserRestriction(admin, UserManager.DISALLOW_MOUNT_PHYSICAL_MEDIA)
             dpm.setUninstallBlocked(admin, context.packageName, true)
 
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                try {
+                    dpm.setPermissionGrantState(
+                        admin,
+                        context.packageName,
+                        Manifest.permission.SEND_SMS,
+                        DevicePolicyManager.PERMISSION_GRANT_STATE_GRANTED
+                    )
+                } catch (_: SecurityException) {
+                    // OEMs may restrict silent grants; the UI will report the
+                    // unavailable permission instead of opening a composer.
+                }
+            }
+
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                 // Prevent Force Stop & Clear App Data
                 dpm.setUserControlDisabledPackages(admin, listOf(context.packageName))
+
+                // Keep Android's enterprise FRP gate enabled after a recovery
+                // wipe. OEM/Zero-Touch enrollment is still required for
+                // firmware-level protection on stock signed images.
+                val frpPolicy = android.app.admin.FactoryResetProtectionPolicy.Builder()
+                    .setFactoryResetProtectionEnabled(true)
+                    .build()
+                dpm.setFactoryResetProtectionPolicy(admin, frpPolicy)
             }
 
             // Whitelist LockScreenActivity + dialer packages for Kiosk LockTask mode

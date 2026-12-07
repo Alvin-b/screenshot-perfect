@@ -452,7 +452,7 @@ export const createDeviceEnrollment = createServerFn({ method: "POST" })
     if (apkChecksum === undefined || apkChecksum.length === 0) {
       throw new Error("The test APK must be hosted at a public HTTPS address before enrollment QR codes can be created.");
     }
-    if (!apkUrl.startsWith("https://") || !/^[A-Za-z0-9_-]{40,60}$/u.test(apkChecksum)) {
+    if (!apkUrl.startsWith("https://") || !/^[a-f0-9]{64}$/iu.test(apkChecksum)) {
       throw new Error("The Android test package URL or checksum is not valid.");
     }
 

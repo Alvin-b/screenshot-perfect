@@ -16,8 +16,13 @@ import { Route as KycRouteImport } from './routes/kyc'
 import { Route as LoansRouteImport } from './routes/loans'
 import { Route as PaymentsRouteImport } from './routes/payments'
 import { Route as SmsRouteImport } from './routes/sms'
+import { Route as ApiInternalDeviceReconciliationRouteImport } from './routes/api/internal/device-reconciliation'
 import { Route as ApiPublicHealthRouteImport } from './routes/api/public/health'
 import { Route as ApiPublicDpcEnrollRouteImport } from './routes/api/public/dpc/enroll'
+import { Route as ApiPublicMdmCheckinRouteImport } from './routes/api/public/mdm/checkin'
+import { Route as ApiPublicMdmConnectRouteImport } from './routes/api/public/mdm/connect'
+import { Route as ApiPublicMdmProfileRouteImport } from './routes/api/public/mdm/profile'
+import { Route as ApiPublicMpesaCallbackRouteImport } from './routes/api/public/mpesa/callback'
 import { Route as ApiPublicDpcDeviceIdCommandsRouteImport } from './routes/api/public/dpc/$deviceId/commands'
 import { Route as ApiPublicDpcDeviceIdHeartbeatRouteImport } from './routes/api/public/dpc/$deviceId/heartbeat'
 import { Route as ApiPublicDpcDeviceIdCommandsCommandIdAckRouteImport } from './routes/api/public/dpc/$deviceId/commands/$commandId/ack'
@@ -57,6 +62,12 @@ const SmsRoute = SmsRouteImport.update({
   path: '/sms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiInternalDeviceReconciliationRoute =
+  ApiInternalDeviceReconciliationRouteImport.update({
+    id: '/api/internal/device-reconciliation',
+    path: '/api/internal/device-reconciliation',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicHealthRoute = ApiPublicHealthRouteImport.update({
   id: '/api/public/health',
   path: '/api/public/health',
@@ -65,6 +76,26 @@ const ApiPublicHealthRoute = ApiPublicHealthRouteImport.update({
 const ApiPublicDpcEnrollRoute = ApiPublicDpcEnrollRouteImport.update({
   id: '/api/public/dpc/enroll',
   path: '/api/public/dpc/enroll',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMdmCheckinRoute = ApiPublicMdmCheckinRouteImport.update({
+  id: '/api/public/mdm/checkin',
+  path: '/api/public/mdm/checkin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMdmConnectRoute = ApiPublicMdmConnectRouteImport.update({
+  id: '/api/public/mdm/connect',
+  path: '/api/public/mdm/connect',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMdmProfileRoute = ApiPublicMdmProfileRouteImport.update({
+  id: '/api/public/mdm/profile',
+  path: '/api/public/mdm/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMpesaCallbackRoute = ApiPublicMpesaCallbackRouteImport.update({
+  id: '/api/public/mpesa/callback',
+  path: '/api/public/mpesa/callback',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicDpcDeviceIdCommandsRoute =
@@ -94,8 +125,13 @@ export interface FileRoutesByFullPath {
   '/loans': typeof LoansRoute
   '/payments': typeof PaymentsRoute
   '/sms': typeof SmsRoute
+  '/api/internal/device-reconciliation': typeof ApiInternalDeviceReconciliationRoute
   '/api/public/health': typeof ApiPublicHealthRoute
   '/api/public/dpc/enroll': typeof ApiPublicDpcEnrollRoute
+  '/api/public/mdm/checkin': typeof ApiPublicMdmCheckinRoute
+  '/api/public/mdm/connect': typeof ApiPublicMdmConnectRoute
+  '/api/public/mdm/profile': typeof ApiPublicMdmProfileRoute
+  '/api/public/mpesa/callback': typeof ApiPublicMpesaCallbackRoute
   '/api/public/dpc/$deviceId/commands': typeof ApiPublicDpcDeviceIdCommandsRouteWithChildren
   '/api/public/dpc/$deviceId/heartbeat': typeof ApiPublicDpcDeviceIdHeartbeatRoute
   '/api/public/dpc/$deviceId/commands/$commandId/ack': typeof ApiPublicDpcDeviceIdCommandsCommandIdAckRoute
@@ -108,8 +144,13 @@ export interface FileRoutesByTo {
   '/loans': typeof LoansRoute
   '/payments': typeof PaymentsRoute
   '/sms': typeof SmsRoute
+  '/api/internal/device-reconciliation': typeof ApiInternalDeviceReconciliationRoute
   '/api/public/health': typeof ApiPublicHealthRoute
   '/api/public/dpc/enroll': typeof ApiPublicDpcEnrollRoute
+  '/api/public/mdm/checkin': typeof ApiPublicMdmCheckinRoute
+  '/api/public/mdm/connect': typeof ApiPublicMdmConnectRoute
+  '/api/public/mdm/profile': typeof ApiPublicMdmProfileRoute
+  '/api/public/mpesa/callback': typeof ApiPublicMpesaCallbackRoute
   '/api/public/dpc/$deviceId/commands': typeof ApiPublicDpcDeviceIdCommandsRouteWithChildren
   '/api/public/dpc/$deviceId/heartbeat': typeof ApiPublicDpcDeviceIdHeartbeatRoute
   '/api/public/dpc/$deviceId/commands/$commandId/ack': typeof ApiPublicDpcDeviceIdCommandsCommandIdAckRoute
@@ -123,8 +164,13 @@ export interface FileRoutesById {
   '/loans': typeof LoansRoute
   '/payments': typeof PaymentsRoute
   '/sms': typeof SmsRoute
+  '/api/internal/device-reconciliation': typeof ApiInternalDeviceReconciliationRoute
   '/api/public/health': typeof ApiPublicHealthRoute
   '/api/public/dpc/enroll': typeof ApiPublicDpcEnrollRoute
+  '/api/public/mdm/checkin': typeof ApiPublicMdmCheckinRoute
+  '/api/public/mdm/connect': typeof ApiPublicMdmConnectRoute
+  '/api/public/mdm/profile': typeof ApiPublicMdmProfileRoute
+  '/api/public/mpesa/callback': typeof ApiPublicMpesaCallbackRoute
   '/api/public/dpc/$deviceId/commands': typeof ApiPublicDpcDeviceIdCommandsRouteWithChildren
   '/api/public/dpc/$deviceId/heartbeat': typeof ApiPublicDpcDeviceIdHeartbeatRoute
   '/api/public/dpc/$deviceId/commands/$commandId/ack': typeof ApiPublicDpcDeviceIdCommandsCommandIdAckRoute
@@ -139,8 +185,13 @@ export interface FileRouteTypes {
     | '/loans'
     | '/payments'
     | '/sms'
+    | '/api/internal/device-reconciliation'
     | '/api/public/health'
     | '/api/public/dpc/enroll'
+    | '/api/public/mdm/checkin'
+    | '/api/public/mdm/connect'
+    | '/api/public/mdm/profile'
+    | '/api/public/mpesa/callback'
     | '/api/public/dpc/$deviceId/commands'
     | '/api/public/dpc/$deviceId/heartbeat'
     | '/api/public/dpc/$deviceId/commands/$commandId/ack'
@@ -153,8 +204,13 @@ export interface FileRouteTypes {
     | '/loans'
     | '/payments'
     | '/sms'
+    | '/api/internal/device-reconciliation'
     | '/api/public/health'
     | '/api/public/dpc/enroll'
+    | '/api/public/mdm/checkin'
+    | '/api/public/mdm/connect'
+    | '/api/public/mdm/profile'
+    | '/api/public/mpesa/callback'
     | '/api/public/dpc/$deviceId/commands'
     | '/api/public/dpc/$deviceId/heartbeat'
     | '/api/public/dpc/$deviceId/commands/$commandId/ack'
@@ -167,8 +223,13 @@ export interface FileRouteTypes {
     | '/loans'
     | '/payments'
     | '/sms'
+    | '/api/internal/device-reconciliation'
     | '/api/public/health'
     | '/api/public/dpc/enroll'
+    | '/api/public/mdm/checkin'
+    | '/api/public/mdm/connect'
+    | '/api/public/mdm/profile'
+    | '/api/public/mpesa/callback'
     | '/api/public/dpc/$deviceId/commands'
     | '/api/public/dpc/$deviceId/heartbeat'
     | '/api/public/dpc/$deviceId/commands/$commandId/ack'
@@ -182,8 +243,13 @@ export interface RootRouteChildren {
   LoansRoute: typeof LoansRoute
   PaymentsRoute: typeof PaymentsRoute
   SmsRoute: typeof SmsRoute
+  ApiInternalDeviceReconciliationRoute: typeof ApiInternalDeviceReconciliationRoute
   ApiPublicHealthRoute: typeof ApiPublicHealthRoute
   ApiPublicDpcEnrollRoute: typeof ApiPublicDpcEnrollRoute
+  ApiPublicMdmCheckinRoute: typeof ApiPublicMdmCheckinRoute
+  ApiPublicMdmConnectRoute: typeof ApiPublicMdmConnectRoute
+  ApiPublicMdmProfileRoute: typeof ApiPublicMdmProfileRoute
+  ApiPublicMpesaCallbackRoute: typeof ApiPublicMpesaCallbackRoute
   ApiPublicDpcDeviceIdCommandsRoute: typeof ApiPublicDpcDeviceIdCommandsRouteWithChildren
   ApiPublicDpcDeviceIdHeartbeatRoute: typeof ApiPublicDpcDeviceIdHeartbeatRoute
 }
@@ -239,6 +305,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SmsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/internal/device-reconciliation': {
+      id: '/api/internal/device-reconciliation'
+      path: '/api/internal/device-reconciliation'
+      fullPath: '/api/internal/device-reconciliation'
+      preLoaderRoute: typeof ApiInternalDeviceReconciliationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/health': {
       id: '/api/public/health'
       path: '/api/public/health'
@@ -251,6 +324,34 @@ declare module '@tanstack/react-router' {
       path: '/api/public/dpc/enroll'
       fullPath: '/api/public/dpc/enroll'
       preLoaderRoute: typeof ApiPublicDpcEnrollRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/mdm/checkin': {
+      id: '/api/public/mdm/checkin'
+      path: '/api/public/mdm/checkin'
+      fullPath: '/api/public/mdm/checkin'
+      preLoaderRoute: typeof ApiPublicMdmCheckinRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/mdm/connect': {
+      id: '/api/public/mdm/connect'
+      path: '/api/public/mdm/connect'
+      fullPath: '/api/public/mdm/connect'
+      preLoaderRoute: typeof ApiPublicMdmConnectRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/mdm/profile': {
+      id: '/api/public/mdm/profile'
+      path: '/api/public/mdm/profile'
+      fullPath: '/api/public/mdm/profile'
+      preLoaderRoute: typeof ApiPublicMdmProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/mpesa/callback': {
+      id: '/api/public/mpesa/callback'
+      path: '/api/public/mpesa/callback'
+      fullPath: '/api/public/mpesa/callback'
+      preLoaderRoute: typeof ApiPublicMpesaCallbackRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/dpc/$deviceId/commands': {
@@ -300,8 +401,13 @@ const rootRouteChildren: RootRouteChildren = {
   LoansRoute: LoansRoute,
   PaymentsRoute: PaymentsRoute,
   SmsRoute: SmsRoute,
+  ApiInternalDeviceReconciliationRoute: ApiInternalDeviceReconciliationRoute,
   ApiPublicHealthRoute: ApiPublicHealthRoute,
   ApiPublicDpcEnrollRoute: ApiPublicDpcEnrollRoute,
+  ApiPublicMdmCheckinRoute: ApiPublicMdmCheckinRoute,
+  ApiPublicMdmConnectRoute: ApiPublicMdmConnectRoute,
+  ApiPublicMdmProfileRoute: ApiPublicMdmProfileRoute,
+  ApiPublicMpesaCallbackRoute: ApiPublicMpesaCallbackRoute,
   ApiPublicDpcDeviceIdCommandsRoute:
     ApiPublicDpcDeviceIdCommandsRouteWithChildren,
   ApiPublicDpcDeviceIdHeartbeatRoute: ApiPublicDpcDeviceIdHeartbeatRoute,

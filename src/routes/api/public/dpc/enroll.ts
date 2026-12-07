@@ -6,6 +6,11 @@ const enrollmentSchema = z.object({
   model: z.string().max(100).default("Android device"),
   androidVersion: z.string().max(40).default(""),
   appVersion: z.string().max(40).default(""),
+  serialNumber: z.string().trim().min(1).max(128),
+  imei: z
+    .string()
+    .trim()
+    .regex(/^[0-9]{14,17}$/),
 });
 
 export const Route = createFileRoute("/api/public/dpc/enroll")({
